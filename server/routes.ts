@@ -156,9 +156,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Access denied" });
       }
 
-      // Get file from Telegram
-      const fileInfo = await bot.getFile(file.telegramFileId);
-      const fileUrl = `https://api.telegram.org/file/bot${process.env.TELEGRAM_BOT_TOKEN}/${fileInfo.file_path}`;
+      // For large files (especially videos), use direct Telegram API download URL
+      // This avoids the "file is too big" error from getFile method
+      const fileUrl = `https://api.telegram.org/file/bot${process.env.TELEGRAM_BOT_TOKEN}/${file.telegramFileId}`;
 
       // Fetch file from Telegram
       const response = await fetch(fileUrl);
