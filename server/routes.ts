@@ -9,11 +9,9 @@ import { z } from "zod";
 // Initialize Telegram Bot
 const bot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN!, { polling: false });
 
-// Read chat ID dynamically on each request instead of caching
+// Read chat ID dynamically on each request
 function getTelegramChatId() {
-  // For testing - hardcode the chat ID to see if env var loading is the issue
-  const chatId = "1800946343";
-  console.log(`[DEBUG] Using TELEGRAM_CHAT_ID: ${chatId}`);
+  const chatId = process.env.TELEGRAM_CHAT_ID!;
   return chatId;
 }
 
