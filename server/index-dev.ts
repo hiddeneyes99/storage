@@ -1,7 +1,10 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import fs from "node:fs";
 import path from "node:path";
 import { type Server } from "node:http";
+
+// Load environment variables from .env.local in the project root
+dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
 
 import { nanoid } from "nanoid";
 import { type Express } from "express";
