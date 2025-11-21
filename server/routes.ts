@@ -8,7 +8,13 @@ import { z } from "zod";
 
 // Initialize Telegram Bot
 const bot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN!, { polling: false });
-const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID!;
+
+// Read chat ID dynamically on each request instead of caching
+function getTelegramChatId() {
+  const chatId = process.env.TELEGRAM_CHAT_ID!;
+  console.log(`[DEBUG] Using TELEGRAM_CHAT_ID: ${chatId}`);
+  return chatId;
+}
 
 // Configure multer for file uploads
 const upload = multer({
@@ -55,6 +61,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const userId = req.user.claims.sub;
       const file = req.file;
+      const TELEGRAM_CHAT_ID = getTelegramChatId();
 
       // Upload file to Telegram
       let telegramResponse;
@@ -183,6 +190,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const fileId = req.params.id;
+      const TELEGRAM_CHAT_ID = getTelegramChatId();
 
       // Get file metadata
       const file = await storage.getFile(fileId);
